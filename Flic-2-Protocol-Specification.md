@@ -4,7 +4,7 @@
 
 The Flic 2 protocol uses the GATT protocol over Bluetooth Low Energy (BLE) to communicate. It has been designed in such a way so that multiple applications (apps) running on the same device can communicate with the button concurrently.
 
-This specification assumes that the reader is already familiar with BLE, as well as the Flic 2 "Technical overview and Terminology" document.
+This specification assumes that the reader is already familiar with BLE, as well as the Flic 2 [Technical Overview and Terminology](https://github.com/50ButtonsEach/flic2-documentation/wiki/Technical-Overview-and-Terminology) document.
 
 This specification uses little endian encoding for all integers, byte orderings and bit orderings.
 
