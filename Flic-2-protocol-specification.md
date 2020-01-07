@@ -1,6 +1,6 @@
 ![Flic Logo Black](https://user-images.githubusercontent.com/2717016/70526105-1bbaa200-1b49-11ea-9aa0-49e7959300c3.png)
 
-# Flic 2 protocol specification
+# Flic 2 Protocol Specification
 
 The Flic 2 protocol uses the GATT protocol over Bluetooth Low Energy (BLE) to communicate. It has been designed in such a way so that multiple applications (apps) running on the same device can communicate with the button concurrently.
 
@@ -8,7 +8,7 @@ This specification assumes that the reader is already familiar with BLE, as well
 
 This specification uses little endian encoding for all integers, byte orderings and bit orderings.
 
-## Terminology and notations
+## Terminology and Notations
 
 * RFU: Reserved for Future Use. When writing, this must be set to 0. Must be ignored upon read.
 * Random: When this specification mentions that random data must be generated, a cryptographically secure random number generator must be used. Never use `rand()` from the C standard library or similar. Instead you shall use `/dev/urandom`, `java.security.SecureRandom`, `NRF_RNG` or whatever CSPRNG your platform supports.
@@ -27,11 +27,11 @@ When a button is pressed, it will start to transmit BLE advertisements. The adve
 
 For further information about data fields, see the `Core Specification Supplement` document from Bluetooth SIG.
 
-### Private mode
+### Private Mode
 
 While in this mode, the button will only advertise when the button is not connected to any device. The only advertised data in each `ADV_IND` packet is of the `Flags` data type, where the bits `LE General Discoverable Mode` and `BR/EDR Not Supported` are set. The `SCAN_RSP` data is empty.
 
-### Public mode
+### Public Mode
 
 When the button enters Public mode, it will always start to advertise, regardless if it's connected to a device or not. If it's not connected, packets are of the type `ADV_IND` and `SCAN_RSP`. If it's already connected, packets are of the type `ADV_SCAN_IND` and `SCAN_RSP`.
 
@@ -51,7 +51,7 @@ The `SCAN_RSP` packet contains the following fields:
 
 By default, the button will also advertise on the Coded PHY. It uses `Connectable Undirected` advertising if not currently connected and `Non-Connectable and Non-Scannable Undirected with auxiliary packet` if connected. The `Adv Data` in the auxiliary packet will be a concatenation of all the data fields specified above. If you don't wish to use Coded PHY then you can disable it, see `SetAdvParametersRequest`.
 
-## GATT services
+## GATT Services
 
 The button implements the Bluetooth SIG-specified GAP and GATT services. Notably, it implements the `Device Name Characteristic` (read only), which will have the format `Flic XX00-X00000` where the second part (after space) contains the serial number of the button.
 
@@ -65,7 +65,7 @@ Data is sent to the button using the first characteristic. The button sends data
 
 The button supports an ATT MTU of 140 bytes, and hence up to 137 bytes can be sent on a characteristic (since 3 bytes are used for the ATT header). To make use of a larger MTU than the default of 23, the GATT procedure "Exchange MTU" must first be performed.
 
-## Packet format
+## Packet Format
 
 The packet format is the same in both directions. It's a binary format of the following components:
 
@@ -84,7 +84,7 @@ A packet must not be larger than 128 bytes (after reassembly), including all com
 
 All major operating systems support multiple apps to be connected to the same BLE peripheral. However, the GATT specification itself does not have any concept of multiple apps or GATT clients. It just mentions a single GATT client. Operating systems deal with this by allowing any app to send GATT requests, and delivering the response only to the app that sent the request. Notifications, however, are broadcasted to every app interested in notifications. Therefore each GATT value sent includes a "logical connection id" to identify the app. An app that receives a packet with an incorrect logical connection id should drop that packet.
 
-### Packet opcodes and types
+### Packet Opcodes and Types
 
 Each opcode has an associated struct that describe the contents. The set of opcodes are different depending on the direction of the packet (to button and from button). The notation used to describe the structs in this document is C notation for little-endian systems. All structs are "packed", which means no padding between fields. With GCC this means `#define PACKED __attribute__ ((packed))`. The first byte of the struct is always the opcode (byte #1).
 
@@ -106,7 +106,7 @@ Unless otherwise specified, when a request is received by either device, a match
 
 Notifications and indications are one-way packets that don't have a corresponding response, so the Flic will not put a restriction on how many concurrent notifications or indications that are sent. However, a few platforms, such as iOS, have internal buffers that restricts this flow.
 
-### Packet signature
+### Packet Signature
 
 Once a session has successfully been established (defined below), a 5-byte long signature will be added to each succeeding packed to ensure authenticity. The protocol uses the 16-round variant of Chaskey called [Chaskey-LTS](https://eprint.iacr.org/2014/386.pdf). Chaskey takes as input a 16-byte key and an arbitrary long message and produces a signature.
 
@@ -124,7 +124,7 @@ This protocol defines a "session". A session is a collection of state variables 
 
 It's recommended to have a session object that contains everything associated with the session. If a new session needs to be set up for a button, always destroy the previous session object (if there exists one) and create a new one.
 
-### State enumeration
+### State Enumeration
 
 In order to make sure incoming packets of different opcodes are only handled in the correct state, a few state enumeration values are defined:
 
@@ -136,7 +136,7 @@ In order to make sure incoming packets of different opcodes are only handled in 
 * `STATE_WAIT_TEST_IF_REALLY_UNPAIRED_RESPONSE`
 * `STATE_FAILED`
 
-### Starting a new session - Full verify
+### Starting a New Session - Full Verify
 
 When the app pairs a new button, it performs a BLE scan and detects that the button is in Public mode. It then connects to the button and prepares the GATT communication. The following packet is then sent to the button, with `connId` set to 0, and no signature:
 
@@ -275,7 +275,7 @@ The remaining fields contain information about the button you might want to save
 
 The session state is now set to `STATE_SESSION_ESTABLISHED`. See "Init button events" below how to continue.
 
-### Starting a new session - quick verify
+### Starting a New Session - Quick Verify
 
 When a pairing id and pairing key exists for a button, the "quick verify" method shall be used to start a new session.
 
@@ -324,7 +324,7 @@ First a 16-byte message is produced by concatenating `random_client_bytes`, one 
 
 The session state is now set to `STATE_SESSION_ESTABLISHED`. See "Init button events" below how to continue.
 
-### Test if a pairing has really been unpaired
+### Test If a Pairing Has Really Been Unpaired
 
 If a QuickVerifyNegativeResponse is received, the following procedure should be followed to verify that the pairing really has been unpaired. The QuickVerifyNegativeResponse alone cannot be trusted, since a hacker could easily spoof a device and send this response.
 
@@ -359,11 +359,11 @@ Now apply `fullVerifyHmac` with the 18 byte message `'N'`, `'E'`, `pairing_token
 
 In any case, the session must now be terminated and the state must be set to `STATE_FAILED`.
 
-### When a session has been established
+### When a Session Has Been Established
 
 When the session has been established and the state has been set to `STATE_SESSION_ESTABLISHED`, the session is open for communication. At this point, every packet's `connId` must match the session's associated logical connection id. All packets must also be signed and incoming packets must be verified using Chaskey-LTS. If a signature is invalid, the session must be terminated and the state must be set to `STATE_FAILED`. An attempt to start a new session should start again after five seconds.
 
-#### Init button events
+#### Init Button Events
 
 An init packet must be sent to the button before the it will send any button events.
 
@@ -413,7 +413,7 @@ If the `has_queued_events` bit is 1, it means there were button events queued th
 
 The `event_count` and `boot_id` (if present) parameters should be stored in persistent storage associated with the button.
 
-#### Processing button events
+#### Processing Button Events
 
 When the user interacts with the button, the button will send button events. Button events can also be sent after the init response packet that represent events that got queued in the button's RAM before the init packet was sent.
 
@@ -468,22 +468,22 @@ otherwise if `event_encoded` is 7:
 
 We can now parse the event according to the four uses cases given the above variables:
 
-##### Button up / button down
+##### Button Up / Button Down
 
 * Button up: `type == 0`
 * Button down: `type == 1`
 
-##### Click / hold
+##### Click / Hold
 
 * Click: `type == 0 && !wasHold`
 * Hold: `type == 3`
 
-##### Single click / double click
+##### Single Click / Double Click
 
 * Single click: `(type == 0 && singleClick) || (type == 2)`
 * Double click: `type == 0 && doubleClick`
 
-##### Single click / double click / hold
+##### Single Click / Double Click / Hold
 
 * Single click: `(type == 0 && !wasHold && singleClick) || (type == 2)`
 * Double click: `type == 0 && doubleClick`
@@ -525,11 +525,11 @@ struct AckButtonEventsInd {
 
 The `event_count` should be set to the same value as in the ButtonEventNotification packet.
 
-#### After init complete
+#### After Init Complete
 
 After a session setup is complete, it is sometimes desired to send different packets as soon as possible, such as a connection parameter change or a battery level request. To get the lowest latency of delivering queued button events after a connection and session setup, it's best to wait with these extra packets until all queued button events have arrived. The `has_queued_events` field in the init response packet or the `was_queued_last` in a button event should be used to detect the end of queued events.
 
-#### Connection parameter update
+#### Connection Parameter Update
 
 To make the button's battery life last long, it's important to choose good BLE connection parameters. Most Bluetooth stacks by default use a relatively short connection interval (30-50 ms) and no slave latency, which is optimized for transmission speed rather than battery life. Slave latency is ideal for the button use case since it allows the button's radio to stay off unless it has something to send for most connection events, with the ability to get low latency if it has something to send.
 
@@ -554,7 +554,7 @@ struct SetConnectionParametersInd {
 
 If multiple sessions set different parameters, the button will choose parameters resulting in the lowest click latency.
 
-#### Battery level
+#### Battery Level
 
 The battery level can be requested at any time:
 
@@ -575,7 +575,7 @@ struct GetBatteryLevelResponse {
 
 The Voltage can be calculated as (`battery_level` * 3.6 / 1024.0). The battery used is a CR2032 battery. Note that it might be hard to estimate how the amount of energy left in such a battery from only the voltage, but generally when it goes below 2.6V you know that it needs be replaced soon.
 
-#### Terminating a session
+#### Terminating a Session
 
 The button may at any time send a DisconnectedVerifiedLinkInd packet when the session is established. Normally this packet should not be observed, unless the protocol specification is violated or DisconnectVerifiedLinkInd has been sent to the button.
 
@@ -631,7 +631,7 @@ struct PingResponse {
 } PACKED;
 ```
 
-#### Updating auto disconnect time
+#### Updating Auto Disconnect Time
 
 The `auto_disconnect_time` set earlier can be changed at any time using the following packet:
 
@@ -644,7 +644,7 @@ struct SetAutoDisconnectTimeInd {
 } PACKED;
 ```
 
-#### Get current time
+#### Get Current Time
 
 The time since the button was booted in units of 1/32768 seconds can be requested using the following packet:
 
@@ -663,7 +663,7 @@ struct GetCurrentTimeResponse {
 } PACKED;
 ```
 
-#### Changing advertising parameters
+#### Changing Advertising Parameters
 
 This feature requires at least firmware version 7.
 
@@ -701,7 +701,7 @@ struct SetAdvParametersResponse {
 
 This response will be received when the parameters have been applied. The idea is that the request should be sent only once for a particular `boot_id`. When the response has been received, a SetAdvParametersRequest does not need to be sent again until `boot_id` changes (or the desired parameters changes).
 
-#### Firmware update
+#### Firmware Update
 
 The button can be firmware updated. The update procedure is performed by first requesting the current firmware version of the button and then requesting the latest firmware from our backend.
 
@@ -804,7 +804,7 @@ To achieve good performance, it is recommended to always send as many and as lar
 
 After a firmware update has successfully been performed, the BLE connection to the button shall be disconnected. The button will then automatically reboot and start advertising in order to automatically attempt to reconnect.
 
-#### Get and set name
+#### Get and Set Name
 
 The button can save a 23-byte long user-defined name (in UTF-8) with an associated UTC timestamp on its flash memory. When the button is new, the name is an empty string.
 
