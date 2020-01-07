@@ -107,4 +107,4 @@ The framework will occasionally poll our backend server to see if there is a new
 
 ### Further Reading
 
-If you are interested learn more about how the Flic 2 protocol works, then you may have a look at the [Flic 2 Protocol Specification](https://github.com/50ButtonsEach/flic2-documentation/wiki/Flic-2-Protocol-Specification).
+If you are interested learn more about how the Flic 2 protocol works, then you may have a look at the [Flic 2 Protocol Specification](https://github.com/50ButtonsEach/flic2-documentation/wiki/Flic-2-Protocol-Specification) document.
