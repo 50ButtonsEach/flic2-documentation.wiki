@@ -6,7 +6,7 @@ The Flic 2 protocol uses the GATT protocol over Bluetooth Low Energy (BLE) to co
 
 This specification assumes that the reader is already familiar with BLE, as well as the Flic 2 [Technical Overview and Terminology](https://github.com/50ButtonsEach/flic2-documentation/wiki/Technical-Overview-and-Terminology) document.
 
-This specification uses little endian encoding for all integers, byte orderings and bit orderings.
+This specification uses little endian encoding for all integers, byte orderings and bit orderings, unless stated otherwise.
 
 ## Terminology and Notations
 
@@ -41,7 +41,7 @@ The `ADV_IND` or `ADV_SCAN_IND` packet contains the following fields:
 
 2. `Complete List of 128-bit Service UUIDs` containing one UUID `00420000-8F59-4420-870D-84F3B617E493`.
 
-3. `Complete Local Name`. This consists of 8 characters, starting with `F2`. The next two characters contain the firmware version, written as a decimal string. The last four characters contain the 24 least significant bits of the Bluetooth Device Address of the button, written as a little-endian byte string, encoded as [Base 64 Encoding with URL and Filename Safe Alphabet](https://tools.ietf.org/html/rfc4648#section-5). For example, a button with firmware version 7 with Bluetooth Device Address `XX:XX:XX:76:42:06` will have the name `F207dkIG`.
+3. `Complete Local Name`. This consists of 8 characters, starting with `F2`. The next two characters contain the firmware version, written as a decimal string. The last four characters contain the 24 least significant bits of the Bluetooth Device Address of the button, written as a big-endian byte string, encoded as [Base 64 Encoding with URL and Filename Safe Alphabet](https://tools.ietf.org/html/rfc4648#section-5). For example, a button with firmware version 7 with Bluetooth Device Address `XX:XX:XX:76:42:06` will have the name `F207dkIG`.
 
 The `SCAN_RSP` packet contains the following fields:
 
