@@ -361,11 +361,11 @@ In any case, the session must now be terminated and the state must be set to `ST
 
 ### When a Session Has Been Established
 
-When the session has been established and the state has been set to `STATE_SESSION_ESTABLISHED`, the session is open for communication. At this point, every packet's `connId` must match the session's associated logical connection id. All packets must also be signed and incoming packets must be verified using Chaskey-LTS. If a signature is invalid, the session must be terminated and the state must be set to `STATE_FAILED`. An attempt to start a new session should start again after five seconds.
+When the session has been established and the state has been set to `STATE_SESSION_ESTABLISHED`, the session is open for communication. At this point, every packet's `connId` must match the session's associated logical connection id (otherwise the packet belongs to a different session or is connection-less). All packets must also be signed and incoming packets must be verified using Chaskey-LTS. If a signature is invalid, the session must be terminated and the state must be set to `STATE_FAILED`. An attempt to start a new session should start again after five seconds.
 
 #### Init Button Events
 
-An init packet must be sent to the button before the it will send any button events.
+An init packet must be sent to the button before it will send any button events.
 
 ```C
 #define OPCODE_TO_FLIC_INIT_BUTTON_EVENTS_LIGHT_REQUEST 23
