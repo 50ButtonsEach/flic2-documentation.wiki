@@ -86,7 +86,7 @@ All major operating systems support multiple apps to be connected to the same BL
 
 ### Packet Opcodes and Types
 
-Each opcode has an associated struct that describe the contents. The set of opcodes are different depending on the direction of the packet (to button and from button). The notation used to describe the structs in this document is C notation for little-endian systems. All structs are "packed", which means no padding between fields. With GCC this means `#define PACKED __attribute__ ((packed))`. The first byte of the struct is always the opcode (byte #1).
+Each opcode has an associated struct that describe the contents. The set of opcodes are different depending on the direction of the packet (to button and from button). The notation used to describe the structs in this document is C notation for little-endian systems. The data type `bool` uses 1 byte and the value shall either be 0 or 1. All structs are "packed", which means no padding between fields. With GCC this means `#define PACKED __attribute__ ((packed))`. The first byte of the struct is always the opcode (byte #1).
 
 An example description follows:
 
@@ -802,7 +802,7 @@ This notification will also be sent when all words have been written. In this ca
 
 To achieve good performance, it is recommended to always send as many and as large FirmwareUpdateDataInd packets as possible, while making sure the 512 words buffer limit is not exceeded. After receiving a new FirmwareUpdateNotification, more packets may be sent.
 
-After a firmware update has successfully been performed, the BLE connection to the button shall be disconnected. The button will then automatically reboot and start advertising in order to automatically attempt to reconnect.
+After a firmware update has successfully been performed, the BLE connection to the button shall be disconnected. The button will reboot when the connection has been disconnected. If it's desired to automatically start advertising (in order to automatically reconnect), send a ForceBtDisconnectInd packet (defined below), with the `restart` field set to `true`.
 
 #### Get and Set Name
 
@@ -915,7 +915,8 @@ The packet above can be sent in order to make the button send a `SMP Security Re
 #define OPCODE_TO_FLIC_FORCE_BT_DISCONNECT_IND 6
 struct ForceBtDisconnectInd {
     uint8_t opcode;
+    bool restart_adv;
 } PACKED;
 ```
 
-This packet can be sent at any time. It forces the button to disconnect the BLE connection.
+This packet can be sent at any time. It forces the button to disconnect the BLE connection. If `restart_adv` is set, the button will automatically start advertise after disconnection, or after reboot if a firmware update has been performed.
