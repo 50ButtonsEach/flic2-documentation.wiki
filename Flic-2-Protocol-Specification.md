@@ -80,7 +80,7 @@ The packet format is the same in both directions. It's a binary format of the fo
 
 The fragmentation feature (bit 7) is used to support devices that don't support a large ATT MTU. If the packet to be sent will not fit in one GATT transaction, first concatenate the opcode, data and signature (if present). Then split that packet into multiple fragments, and prepend a copy of byte #0 to all fragments. Then set bit 7 in byte #0 of all fragments to 1 except the last fragment, where it shall be set to 0. The fragments are then sent directly after each other, using multiple Write Without Responses or Notifications.
 
-A packet must not be larger than 128 bytes (after reassembly), including all components.
+A packet must not be larger than 129 bytes (after reassembly), including all components.
 
 All major operating systems support multiple apps to be connected to the same BLE peripheral. However, the GATT specification itself does not have any concept of multiple apps or GATT clients. It just mentions a single GATT client. Operating systems deal with this by allowing any app to send GATT requests, and delivering the response only to the app that sent the request. Notifications, however, are broadcasted to every app interested in notifications. Therefore each GATT value sent includes a "logical connection id" to identify the app. An app that receives a packet with an incorrect logical connection id should drop that packet.
 
