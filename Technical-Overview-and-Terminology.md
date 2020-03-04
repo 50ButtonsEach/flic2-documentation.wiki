@@ -61,11 +61,11 @@ The Flic has two different privacy modes that it can operate in, Public and Priv
 
 * Public Mode
 
-	A Flic will only accept new pairings from Apps when it is in public mode. Buttons that are in public mode will advertise a separate pairing service identifier that allows them to be discovered by the Manager's scan wizard.
+	A temporary mode. A Flic will only accept new pairings from Apps when it is in public mode. Buttons that are in public mode will advertise a separate pairing service identifier that allows them to be discovered by the Manager's scan wizard.
 
 * Private Mode
 
-	A Flic that is in private mode will not accept any new pairings to be made. Only apps that are already paired will be allowed to connect. While in this mode, the button will never advertise the pairing service identifier which means that it will not be discovered by the Manager's scan wizard. This prevents apps from accidentally connecting to buttons that belong to someone else.
+	The default mode. A Flic that is in private mode will not accept any new pairings to be made. Only apps that are already paired will be allowed to connect. While in this mode, the button will never advertise the pairing service identifier which means that it will not be discovered by the Manager's scan wizard. This prevents apps from accidentally connecting to buttons that belong to someone else.
 	
 ### Switching Between Modes
 If the button is in the private mode then it can only be switched to public by:
