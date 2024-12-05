@@ -670,7 +670,7 @@ This feature requires at least firmware version 7.
 All pairings stored on the button have some associated advertising parameters. The settings are stored in RAM and will hence not be persisted upon a button reboot. The parameters specify how the button should advertise when it is in private mode.
 
 ```C
-#define OPCODE_TO_FLIC_SET_ADV_PARAMETERS_REQUEST 25
+#define OPCODE_TO_FLIC_SET_ADV_PARAMETERS_REQUEST 27
 struct SetAdvParametersRequest {
     uint8_t opcode;
     bool is_active;
