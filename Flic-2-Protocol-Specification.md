@@ -6,6 +6,8 @@ The Flic 2 protocol uses the GATT protocol over Bluetooth Low Energy (BLE) to co
 
 This specification assumes that the reader is already familiar with BLE, as well as the Flic 2 [Technical Overview and Terminology](https://github.com/50ButtonsEach/flic2-documentation/wiki/Technical-Overview-and-Terminology) document.
 
+This specification can also be used with Flic Duo. In that case, only button events originating from the big button will be emitted. To use the new features of Flic Duo, an extension of this protocol is specified in [Flic Duo Protocol Specification](https://github.com/50ButtonsEach/flic2-documentation/wiki/Flic-Duo-Protocol-Specification). When this base specification says a feature is available in firmware version >= x, this applies for Flic Duo as well, since we have decided to keep the firmware versioning in sync with Flic 2.
+
 This specification uses little endian encoding for all integers, byte orderings and bit orderings, unless stated otherwise.
 
 ## Terminology and Notations
