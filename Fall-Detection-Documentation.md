@@ -211,7 +211,7 @@ One important aspect is to give the user the option to cancel the alert. We stro
 When analyzing the accelerometer data, we recommend looking for the following patterns to determine the severity of the incident.
 
 1. If the post-event data is showing little or no movement, this can mean that the person has passed out
-2. Comparing the initial position with the last position can determine if the person was standing up before the event, and lying down at the end of the event. This can be used to distinguish a person (violently) sitting down in a couch and someone laying on the ground. Note that the way the person is waring the device will affect what patterns to look for. 
+2. Comparing the initial orientation with the last orientation can determine if the person was standing up before the event, and lying down at the end of the event. This can be used to distinguish a person (violently) sitting down in a couch and someone laying on the ground. Note that the way the person is waring the device will affect what patterns to look for. 
 
 
 
