@@ -1,6 +1,6 @@
-# Fall Detection Guide
+This document explains how fall detection works on Flic Duo and how to use it from `flic2lib`.
 
-This guide explains how fall detection works on Flic Duo and how to use it from `flic2lib`.
+# Abstract
 
 Fall detection continuously monitors the Duo's built-in accelerometer for the broad pattern of a fall: a low-G period that indicates falling, followed by a high-G impact. When the configured conditions are met, the SDK reports state updates through the button delegate and delivers accelerometer data for the fall event.
 
