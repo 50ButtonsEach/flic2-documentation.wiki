@@ -75,7 +75,7 @@ func buttonIsReady(_ flicButton: FLICButton) {
 }
 ```
 
-Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which tells the device to always try to reconnect, even if no button is pressed. This is important because a fall detection event can happen without a button press, while a button press is normally the signal that causes the Duo to advertise and reconnect after a lost connection.
+Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which tells the device to always try to reconnect, even if no button is pressed. This is required since fall detection event can happen without a button press, which is normally the event which starts the connection attempt.
 
 ## Firmware Update
 
