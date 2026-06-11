@@ -19,7 +19,9 @@ Fall detection is threshold-based. The firmware watches the acceleration magnitu
 
 `highGTimeoutMs` is the transition window between the falling phase and impact. A longer timeout can detect falls where the impact is delayed or less abrupt, but it can also increase the probability of false positives.
 
-<img width="1352" height="666" alt="image" src="https://github.com/user-attachments/assets/09ea7832-542b-459f-8ef9-182888680d63" />
+## Graph over the configuration parameters for Fall Detection
+
+<img alt="image" src="https://github.com/user-attachments/assets/09ea7832-542b-459f-8ef9-182888680d63" />
 
 ## Running Fall Detection Indefinitely
 
