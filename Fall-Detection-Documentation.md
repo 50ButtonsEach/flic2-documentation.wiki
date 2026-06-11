@@ -60,7 +60,7 @@ func buttonIsReady(_ flicButton: FLICButton) {
         highGTimeoutMs: 650,
         highGThresholdMg: 3500,
         highGTimeWindowMs: 50,
-        postEventRecordDurationMs: 2_000,
+        postEventRecordDurationMs: 2000,
         fullScaleSelection: .fourG
     )
 
@@ -104,7 +104,7 @@ let config = FLICButtonFallDetectionConfig(
     highGTimeoutMs: 650,
     highGThresholdMg: 3500,
     highGTimeWindowMs: 50,
-    postEventRecordDurationMs: 2_000,
+    postEventRecordDurationMs: 2000,
     fullScaleSelection: .fourG
 )
 ```
