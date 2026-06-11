@@ -4,6 +4,14 @@ This document explains how fall detection works on Flic Duo and how to use it fr
 
 Fall detection continuously monitors the Duo's built-in accelerometer for the broad pattern of a fall: a low-G period that indicates falling, followed by a high-G impact. When the configured conditions are met, the SDK reports state updates through the button delegate and delivers accelerometer data for the fall event.
 
+## IMPORTANT: Firmware Update
+
+Since this firmware is currently not public, we need to register your Duo to get the Fall Detection firmware. Please [https://flic.io/business#contact](contact us) with a list of Flic Duo serial numbers to which the new firmware should be assigned.
+
+Once we have registered the Duo for the latest firmware, the firmware update will automatically. This should happen within around 1 minute after the device has been connected. 
+
+To ensure a good user experience, please check the `firmwareRevision` property on `FLICButton` and make sure it is at or above 19. If not, the firmware is most likely already being downloaded so just make sure to refresh the UI on the next `connect`.
+
 ## Assets
 
 The `flic2lib` is currently in a pilot phase and the branch with support for Fall Detection can be found here:
@@ -76,14 +84,6 @@ func buttonIsReady(_ flicButton: FLICButton) {
 ```
 
 Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which tells the device to always try to reconnect, even if no button is pressed. This is required since fall detection event can happen without a button press, which is normally the event which starts the connection attempt.
-
-## IMPORTANT: Firmware Update
-
-Since this firmware is currently not public, we need to register your Duo to get the new firmware. Please [https://flic.io/business#contact](contact us) with a list of Flic Duo serial numbers to which the new firmware should be assigned.
-
-Once we have registered the Duo for the latest firmware, the firmware update will automatically. This should happen within around 1 minute after the device has been connected. 
-
-To ensure a good user experience, please check the `firmwareRevision` property on `FLICButton` and make sure it is at or above 19. If not, the firmware is most likely already being downloaded so just make sure to refresh the UI on the next `connect`.
 
 ## Suggested Configuration
 
