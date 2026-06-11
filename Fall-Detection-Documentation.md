@@ -33,7 +33,7 @@ Fall detection is threshold-based. The device watches the acceleration magnitude
 
 ## Running Fall Detection Indefinitely
 
-To keep the Fall Detection feature running indefinitely it needs to be re-enabled in each `buttonIsReady` callback. Since the Fall Detection feature requires the connection to be active, combining it with `alwaysReconnect=true` and re-enabling the Fall Detection configuration on each `buttonIsReady` is how to keep the Fall Detection running indefinitely.
+To keep the Fall Detection feature running indefinitely it needs to be re-enabled in each `buttonIsReady` callback. Since the Fall Detection feature requires the connection to be active, combining it with `alwaysReconnect=true` and re-enabling the Fall Detection configuration on each `buttonIsReady` will ensure that Fall Detection is running indefinitely.
 
 ## Wearing the Duo
 
