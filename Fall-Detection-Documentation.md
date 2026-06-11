@@ -35,16 +35,16 @@ import flic2lib
 func buttonIsReady(_ flicButton: FLICButton) {
     let config = FLICButtonFallDetectionConfig(
         lowGThresholdMg: 700,
-        lowGDurationMs: 180,
-        highGTimeoutMs: 1100,
-        highGThresholdMg: 2000,
-        highGTimeWindowMs: 100,
-        postEventRecordDurationMs: 10_000,
-        fullScaleSelection: 1
+        lowGDurationMs: 500,
+        highGTimeoutMs: 650,
+        highGThresholdMg: 3500,
+        highGTimeWindowMs: 50,
+        postEventRecordDurationMs: 2_000,
+        fullScaleSelection: .fourG
     )
 
     flicButton.enableFallDetection(with: config, alwaysReconnect: true) { result in
-        if result != .Success {
+        if result != .success {
             print("Failed to enable fall detection: \(result)")
         }
     }
@@ -55,19 +55,19 @@ Use `alwaysReconnect: true` for fall detection. This enables always-reconnect ad
 
 If enabling fall detection returns `.firmwareUpdateNeeded`, leave the Duo connected for a few minutes and make sure the host device has internet access. The firmware update will run automatically, and fall detection can be enabled after the update completes.
 
-## Recommended Configuration
+## Default Configuration
 
-The recommended configuration is:
+The default configuration is:
 
 | Parameter | Value |
 | --- | ---: |
-| `low_g_threshold_mg` | `700` |
-| `low_g_duration_ms` | `180` |
-| `high_g_timeout_ms` | `1100` |
-| `high_g_threshold_mg` | `2000` |
-| `high_g_time_window_ms` | `100` |
-| `post_event_record_duration_ms` | `10000` |
-| `full_scale_selection` | `1` |
+| `lowGThresholdMg` | `700` |
+| `lowGDurationMs` | `500` |
+| `highGTimeoutMs` | `650` |
+| `highGThresholdMg` | `3500` |
+| `highGTimeWindowMs` | `50` |
+| `postEventRecordDurationMs` | `2000` |
+| `fullScaleSelection` | `.fourG` |
 | `alwaysReconnect` | `true` |
 
 In Swift, these values map to `FLICButtonFallDetectionConfig` as:
@@ -75,12 +75,12 @@ In Swift, these values map to `FLICButtonFallDetectionConfig` as:
 ```swift
 let config = FLICButtonFallDetectionConfig(
     lowGThresholdMg: 700,
-    lowGDurationMs: 180,
-    highGTimeoutMs: 1100,
-    highGThresholdMg: 2000,
-    highGTimeWindowMs: 100,
-    postEventRecordDurationMs: 10_000,
-    fullScaleSelection: 1
+    lowGDurationMs: 500,
+    highGTimeoutMs: 650,
+    highGThresholdMg: 3500,
+    highGTimeWindowMs: 50,
+    postEventRecordDurationMs: 2_000,
+    fullScaleSelection: .fourG
 )
 ```
 
@@ -94,7 +94,7 @@ Configuration fields:
 | `highGThresholdMg` | Acceleration magnitude threshold, in mg, used to detect impact. |
 | `highGTimeWindowMs` | Time window where acceleration must stay at or above `highGThresholdMg` for the impact to be accepted. |
 | `postEventRecordDurationMs` | Duration, in milliseconds, to keep recording accelerometer samples after a fall has been triggered. |
-| `fullScaleSelection` | Accelerometer full-scale range selection used while fall detection is active. |
+| `fullScaleSelection` | Accelerometer full-scale range selection used while fall detection is active. Use `.twoG`, `.fourG`, `.eightG`, or `.sixteenG`. |
 
 ## Receiving Fall Detection Updates
 
