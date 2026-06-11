@@ -4,7 +4,7 @@ This document explains how fall detection works on Flic Duo and how to use it fr
 
 Fall detection continuously monitors the Duo's built-in accelerometer for the broad pattern of a fall: a low-G period that indicates falling, followed by a high-G impact. When the configured conditions are met, the SDK reports state updates through the button delegate and delivers accelerometer data for the fall event.
 
-# Assets
+## Assets
 
 The `flic2lib` is currently in a pilot phase and the branch with support for Fall Detection can be found here:
 
@@ -14,7 +14,7 @@ A sample project demonstrating how to implement the Fall Detection feature can b
 
 https://github.com/50ButtonsEach/flic-duo-features-sample-ios
 
-## How the Algorithm Works
+# How the Algorithm Works
 
 Fall detection is threshold-based. The device watches the acceleration magnitude and moves through these phases:
 
