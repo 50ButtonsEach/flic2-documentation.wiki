@@ -77,9 +77,11 @@ func buttonIsReady(_ flicButton: FLICButton) {
 
 Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which tells the device to always try to reconnect, even if no button is pressed. This is required since fall detection event can happen without a button press, which is normally the event which starts the connection attempt.
 
-## Firmware Update
+## IMPORTANT: Firmware Update
 
-When a Flic device is connected it will automatically perform a firmware check and install the latest firmware as soon as it's downloaded. This should happen within around 10 seconds after the device has been connected.
+Since this firmware is currently not public, we need to register your Duo to get the new firmware. Please [https://flic.io/business#contact](contact us) with a list of Flic Duo serial numbers to which the new firmware should be assigned.
+
+Once we have registered the Duo for the latest firmware, the firmware update will automatically. This should happen within around 1 minute after the device has been connected. 
 
 To ensure a good user experience, please check the `firmwareRevision` property on `FLICButton` and make sure it is at or above 19. If not, the firmware is most likely already being downloaded so just make sure to refresh the UI on the next `connect`.
 
