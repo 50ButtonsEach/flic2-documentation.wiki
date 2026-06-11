@@ -195,4 +195,4 @@ Call `disableFallDetection(_:)` when the app no longer needs fall detection:
 button.disableFallDetection(true)
 ```
 
-Pass `true` if you also want to disable always-reconnect advertising that was enabled for fall detection.
+Pass `true` if you also want to disable always-reconnect advertising that was enabled for fall detection. This is recommended for normal operation when not using Fall Detection.
