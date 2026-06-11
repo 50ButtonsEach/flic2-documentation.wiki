@@ -191,6 +191,19 @@ func button(_ button: FLICButton, didUpdateFallDetection event: FLICButtonFallDe
 
 It is recommended to play a buzzer sound when `.triggered` is received. This alerts the user immediately and gives them an opportunity to cancel your app's alert or escalation flow before post-fall recording completes.
 
+## Filtering out False Positives
+
+Minimizing false positives can be done in a few different steps. What we recommend is to configure the device to be a bit more sensitive than required, to avoid false negatives, and to examine the accelerometer data to try to rule out false alerts.
+
+One important aspect is to give the user the option to cancel the alert. We strongly recommend using the Buzzer to notify the user that a fall event is detected and give the user some time to cancel the event.
+
+When analyzing the accelerometer data, we recommend looking for the following patterns to determine the severity of the incident.
+
+1. If the post-event data is showing little or no movement, this can mean that the person has passed out
+2. Comparing the initial position with the last position can determine if the person was standing up before the event, and lying down at the end of the event. This can be used to distinguish a person (violently) sitting down in a couch and someone laying on the ground. Note that the way the person is waring the device will affect what patterns to look for. 
+
+
+
 ## Disabling Fall Detection
 
 Call `disableFallDetection(_:)` when the app no longer needs fall detection:
@@ -200,3 +213,25 @@ button.disableFallDetection(true)
 ```
 
 Pass `true` if you also want to disable always-reconnect advertising that was enabled for fall detection. This is recommended for normal operation when not using Fall Detection.
+
+
+## Important Limitations and Disclaimer
+
+Fall detection should be thoroughly tested in the customer’s intended real-world environment before deployment. The
+configuration may need to be calibrated for the specific use case, wearer, placement, activity pattern, and response
+process. Customers should review and analyze the accelerometer data and event behavior from the device to determine what
+action is appropriate for their application.
+
+Fall detection should be treated as a complement to a personal alarm button, not as a replacement for it. Pressing the
+button remains the primary and most reliable way for a user to communicate that they need help. Fall detection is
+intended to provide an additional signal in situations where the user may be unable to press the button.
+
+Fall detection may fail to trigger, may trigger late, or may produce false positives. Real-world performance can be
+affected by many factors, including configuration parameters, how the Duo is worn, Bluetooth range, radio interference,
+phone operating system behavior, lost connections, battery level, and whether the host device is available and running
+correctly.
+
+Shortcut Labs AB does not guarantee that fall detection will detect every fall or emergency. The customer is responsible for
+validating the feature, setting suitable parameters, interpreting the data, and deciding how their application should
+respond. Shortcut Labs accepts no responsibility for harm, loss, or damage resulting from a fall detection event not
+being triggered, being delayed, or being interpreted incorrectly.
