@@ -31,6 +31,9 @@ To keep the Fall Detection feature running indefinitely it needs to be re-enable
 
 Fall detection performs best when the Duo is worn on a lanyard around the neck. The lanyard should not be too loose, and the Duo should preferably be worn under the shirt. This keeps the device close to the body and reduces extra movement that can affect fall detection.
 
+<img alt="image" src="https://github.com/user-attachments/assets/a81afd7e-3c16-4641-b7a1-6cc85995970d" />
+
+
 ## Battery Impact
 
 Fall detection starts and uses the accelerometer continuously while it is active, so it affects battery performance. Using `alwaysReconnect: true` can also increase battery consumption because the Duo will keep advertising for reconnects after a lost connection. This is recommended for fall detection reliability, but apps should account for the battery tradeoff.
