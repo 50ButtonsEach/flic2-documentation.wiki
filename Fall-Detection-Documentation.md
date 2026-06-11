@@ -6,7 +6,7 @@ Fall detection continuously monitors the Duo's built-in accelerometer for the br
 
 ## IMPORTANT: Get Access to the Fall Detection Firmware
 
-Since this firmware is currently not public, we need to register your Duo to get the Fall Detection firmware. Please [https://flic.io/business#contact](contact us) with a list of Flic Duo serial numbers to which the new firmware should be assigned.
+Since this firmware is currently not public, we need to register your Duo to get the Fall Detection firmware. Please [contact us](https://flic.io/business#contact) with a list of Flic Duo serial numbers to which the new firmware should be assigned.
 
 Once we have registered the Duo for the latest firmware, the firmware update will automatically. This should happen within around 1 minute after the device has been connected. 
 
