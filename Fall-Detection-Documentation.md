@@ -170,9 +170,9 @@ func button(_ button: FLICButton, didUpdateFallDetection event: FLICButtonFallDe
     switch (event.state) {
     case .triggered:
         let notes = [
-            FLICButtonBuzzerNote(hz: 2_200, duration: 0.2),
+            FLICButtonBuzzerNote(hz: 2200, duration: 0.2),
             FLICButtonBuzzerNote(hz: 0, duration: 0.1),
-            FLICButtonBuzzerNote(hz: 2_200, duration: 0.2),
+            FLICButtonBuzzerNote(hz: 2200, duration: 0.2),
         ]
         button.playBuzzerSound(notes)
 
