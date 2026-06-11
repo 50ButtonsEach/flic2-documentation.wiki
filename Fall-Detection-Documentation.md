@@ -7,9 +7,11 @@ Fall detection continuously monitors the Duo's built-in accelerometer for the br
 # Assets
 
 The `flic2lib` is currently in a pilot phase and the branch with support for Fall Detection can be found here:
+
 https://github.com/50ButtonsEach/flic2lib-ios/tree/feature/fall-detection
 
 A sample project demonstrating how to implement the Fall Detection feature can be found here:
+
 https://github.com/50ButtonsEach/flic-duo-features-sample-ios
 
 ## How the Algorithm Works
