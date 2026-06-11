@@ -8,7 +8,7 @@ For additional background, see https://github.com/50ButtonsEach/flic2-documentat
 
 ## How the Algorithm Works
 
-Fall detection is threshold-based. The firmware watches the acceleration magnitude and moves through these phases:
+Fall detection is threshold-based. The device watches the acceleration magnitude and moves through these phases:
 
 1. The Duo enters the low-G state when the average acceleration magnitude stays below `lowGThresholdMg` for at least `lowGDurationMs`.
 2. Once in the low-G state, the Duo waits for an impact. The impact must happen within `highGTimeoutMs`.
@@ -66,7 +66,11 @@ func buttonIsReady(_ flicButton: FLICButton) {
 
 Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which helps the Duo reconnect after losing connection and keeps fall detection available if iOS disconnects the button. This is important because a fall detection event can happen without a button press, while a button press is normally the signal that causes the Duo to advertise and reconnect after a lost connection.
 
-If enabling fall detection returns `.firmwareUpdateNeeded`, leave the Duo connected for a few minutes and make sure the host device has internet access. The firmware update will run automatically, and fall detection can be enabled after the update completes.
+## Firmware Update
+
+When a Flic device is connected it will automatically perform a firmware check and install the latest firmware as soon as it's downloaded. This should happen within around 10 seconds after the device has been connected.
+
+To ensure a good user experience, please check the `firmwareRevision` property on `FLICButton` and make sure it is at or above 19. If not, the firmware is most likely already being downloaded so just make sure to refresh the UI on the next `connect`.
 
 ## Suggested Configuration
 
