@@ -111,7 +111,7 @@ let config = FLICButtonFallDetectionConfig(
 
 Configuration fields:
 
-| Swift property | Meaning |
+| Property | Meaning |
 | --- | --- |
 | `lowGThresholdMg` | Acceleration magnitude threshold, in mg, used to enter the low-G state. |
 | `lowGDurationMs` | Minimum time the average acceleration magnitude must remain below `lowGThresholdMg`. |
