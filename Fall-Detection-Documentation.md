@@ -35,6 +35,9 @@ Fall detection is threshold-based. The device watches the acceleration magnitude
 
 To keep the Fall Detection feature running indefinitely it needs to be re-enabled in each `buttonIsReady` callback. Since the Fall Detection feature requires the connection to be active, combining it with `alwaysReconnect=true` and re-enabling the Fall Detection configuration on each `buttonIsReady` will ensure that Fall Detection is running indefinitely.
 
+### Important Disclaimer about Swipe Killing
+On iOS it is important to inform users not so swipe-kill your application, as this is considered by iOS that you are no longer interested in events for this application, thus the app will not be woken up by either a Fall Detected event or a button press.
+
 ## Wearing the Duo
 
 Fall detection performs best when the Duo is worn on a lanyard around the neck. The lanyard should not be too loose, and the Duo should preferably be worn under the shirt. This keeps the device close to the body and reduces extra movement that can affect fall detection.
