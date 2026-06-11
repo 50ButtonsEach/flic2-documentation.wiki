@@ -65,9 +65,9 @@ Use `alwaysReconnect: true` for fall detection. This enables always-reconnect ad
 
 If enabling fall detection returns `.firmwareUpdateNeeded`, leave the Duo connected for a few minutes and make sure the host device has internet access. The firmware update will run automatically, and fall detection can be enabled after the update completes.
 
-## Default Configuration
+## Suggested Configuration
 
-The default configuration is:
+This can be seen as a medium sensitive configuration to detect falls but reject everyday activities like jogging or light jumping.
 
 | Parameter | Value |
 | --- | ---: |
