@@ -243,3 +243,9 @@ Shortcut Labs AB does not guarantee that fall detection will detect every fall o
 validating the feature, setting suitable parameters, interpreting the data, and deciding how their application should
 respond. Shortcut Labs accepts no responsibility for harm, loss, or damage resulting from a fall detection event not
 being triggered, being delayed, or being interpreted incorrectly.
+
+## Contact
+
+For questions and tech support, please use this form:
+
+https://flic.io/business#contact
