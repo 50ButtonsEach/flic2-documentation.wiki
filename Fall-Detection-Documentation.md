@@ -19,7 +19,11 @@ Fall detection is threshold-based. The firmware watches the acceleration magnitu
 
 `highGTimeoutMs` is the transition window between the falling phase and impact. A longer timeout can detect falls where the impact is delayed or less abrupt, but it can also increase the probability of false positives.
 
-Fall detection is not a permanent device setting. The configuration is valid only for the current button session, so always enable fall detection again when the button becomes ready.
+<img width="1352" height="666" alt="image" src="https://github.com/user-attachments/assets/09ea7832-542b-459f-8ef9-182888680d63" />
+
+## Running Fall Detection Indefinitely
+
+To keep the Fall Detection feature running indefinitely it needs to be re-enabled in each `buttonIsReady` callback. Since the Fall Detection feature requires the connection to be active, combining it with `alwaysReconnect=true` and re-enabling the Fall Detection configuration on each `buttonIsReady` is how to keep the Fall Detection running indefinitely.
 
 ## Wearing the Duo
 
