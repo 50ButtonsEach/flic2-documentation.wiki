@@ -21,6 +21,10 @@ Fall detection is threshold-based. The firmware watches the acceleration magnitu
 
 Fall detection is not a permanent device setting. The configuration is valid only for the current button session, so always enable fall detection again when the button becomes ready.
 
+## Wearing the Duo
+
+Fall detection performs best when the Duo is worn on a lanyard around the neck. The lanyard should not be too loose, and the Duo should preferably be worn under the shirt. This keeps the device close to the body and reduces extra movement that can affect fall detection.
+
 ## Battery Impact
 
 Fall detection starts and uses the accelerometer continuously while it is active, so it affects battery performance. Using `alwaysReconnect: true` can also increase battery consumption because the Duo will keep advertising for reconnects after a lost connection. This is recommended for fall detection reliability, but apps should account for the battery tradeoff.
@@ -51,7 +55,7 @@ func buttonIsReady(_ flicButton: FLICButton) {
 }
 ```
 
-Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which helps the Duo reconnect after losing connection and keeps fall detection available if iOS disconnects the button.
+Use `alwaysReconnect: true` for fall detection. This enables always-reconnect advertising, which helps the Duo reconnect after losing connection and keeps fall detection available if iOS disconnects the button. This is important because a fall detection event can happen without a button press, while a button press is normally the signal that causes the Duo to advertise and reconnect after a lost connection.
 
 If enabling fall detection returns `.firmwareUpdateNeeded`, leave the Duo connected for a few minutes and make sure the host device has internet access. The firmware update will run automatically, and fall detection can be enabled after the update completes.
 
