@@ -170,7 +170,7 @@ The states update as data is collected:
 | `.completed` | Both pre-fall and post-fall accelerometer data has been collected. |
 | `.disabled` | Fall detection was disabled before the current collection finished. |
 
-Example delegate handling:
+## Example delegate handling with buzzer feedback:
 
 ```swift
 func button(_ button: FLICButton, didUpdateFallDetection event: FLICButtonFallDetectionEvent) {
