@@ -4,11 +4,11 @@ This document explains how fall detection works on Flic Duo and how to use it fr
 
 Fall detection continuously monitors the Duo's built-in accelerometer for the broad pattern of a fall: a low-G period that indicates falling, followed by a high-G impact. When the configured conditions are met, the SDK reports state updates through the button delegate and delivers accelerometer data for the fall event.
 
-## IMPORTANT: Get Access to the Fall Detection Firmware
+## License
 
-Since this firmware is currently not public, we need to register your Duo to get the Fall Detection firmware. Please [contact us](https://flic.io/business#contact) with a list of Flic Duo serial numbers to which the new firmware should be assigned.
+**Note that use or enablement of the Fall Detection feature requires a valid license.**
 
-Once we have registered the Duo for the latest firmware, the firmware update will automatically. This should happen within around 1 minute after the device has been connected. 
+To purchase a license, [contact sales](https://flic.io/business#contact).
 
 ## Assets
 
