@@ -19,10 +19,12 @@ Fall Detection is only supported on Flic Duo.
 The Fall Detection feature can be enabled through `flic2lib` found here:
 
 iOS:
-[https://github.com/50ButtonsEach/flic2lib-ios](https://github.com/50ButtonsEach/flic2lib-ios)
+
+https://github.com/50ButtonsEach/flic2lib-ios
 
 Android:
-[https://github.com/50ButtonsEach/flic2lib-android](https://github.com/50ButtonsEach/flic2lib-android)
+
+https://github.com/50ButtonsEach/flic2lib-android
 
 A sample project demonstrating how to implement the Fall Detection feature can be found here:
 
