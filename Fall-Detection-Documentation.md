@@ -6,9 +6,9 @@ Fall detection continuously monitors the Duo's built-in accelerometer for the br
 
 ## License
 
-**Note that use or enablement of the Fall Detection feature requires a valid license.**
+**Note that commercial use of the Fall Detection feature requires a valid license.**
 
-To purchase a license, [contact sales](https://flic.io/business#contact).
+To purchase a license, please [contact sales](https://flic.io/business#contact).
 
 ## Assets
 
