@@ -95,7 +95,7 @@ Use `alwaysReconnect: true` for fall detection. This enables always-reconnect ad
 
 ### Firmware Check
 
-Since most Duos will not come with the Fall Detection firmware installed, it is important to handle Duos that has not yet updated to the new firmware. To ensure a good user experience, please check the `firmwareRevision` property on `FLICButton` and make sure it is at or above 19. When publicly released, the firmware is most likely already being downloaded at this point so just make sure to refresh the UI on the next `connect`.
+Since most Duos will not come with the Fall Detection firmware installed, it is important to handle Duos that has not yet updated to the new firmware. To ensure a good user experience, please check the `firmwareRevision` property on `FLICButton` and make sure it is at or above 20. If the phone has access to the internet, the firmware is already being downloaded at this point so just make sure to refresh the UI on the next `connect`.
 
 ## Suggested Configuration
 
