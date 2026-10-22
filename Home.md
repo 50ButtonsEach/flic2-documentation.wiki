@@ -15,3 +15,7 @@ Here you will find Flic 2 related documentation:
 * [Technical Overview and Terminology](https://github.com/50ButtonsEach/flic2-documentation/wiki/Technical-Overview-and-Terminology)
 
 	An overview of how Flic 2 and its libraries works.
+
+* [Fall Detection Documentation](https://github.com/50ButtonsEach/flic2-documentation/wiki/Fall-Detection-Documentation)
+
+	Documentation of our Fall Detection functionality.
